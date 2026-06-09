@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: peaceful-raj-e781bcb3ac-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-df7d26-coll-e8c6ba0836864a4d90d8a55aed737ceb/ # e.g. /infallible-naveen-... peaceful-raj-e781bcb3ac/
+  scaleTargetRef:
+    name: peaceful-raj-e781bcb3ac-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: peaceful-raj-e781bcb3ac-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

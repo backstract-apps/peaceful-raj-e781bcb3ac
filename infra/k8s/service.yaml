@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: peaceful-raj-e781bcb3ac-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: peaceful-raj-e781bcb3ac
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
